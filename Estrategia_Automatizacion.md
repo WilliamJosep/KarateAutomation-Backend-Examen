@@ -1,12 +1,10 @@
 # Estrategia de Automatización
 
-## 1. Objetivo
+## Objetivo
 
-Automatizar las pruebas funcionales de la API ServeRest para el módulo de Usuarios, validando el correcto funcionamiento de las operaciones CRUD mediante Karate DSL.
+Automatizar las pruebas funcionales del módulo **Usuarios** de la API ServeRest utilizando **Karate DSL**, validando las operaciones CRUD y el manejo de escenarios positivos y negativos.
 
----
-
-## 2. Alcance
+## Alcance
 
 Se automatizaron los siguientes servicios:
 
@@ -16,109 +14,50 @@ Se automatizaron los siguientes servicios:
 - PUT /usuarios/{id}
 - DELETE /usuarios/{id}
 
-También se incluyeron escenarios negativos para validar el manejo de errores de la API.
-
----
-
-## 3. Herramientas utilizadas
+## Tecnologías
 
 - Java 11
 - Maven
 - Karate DSL
 - JUnit 5
 - Git
-- GitHub
 
----
+## Diseño de la solución
 
-## 4. Diseño de la solución
+El proyecto se organizó con una estructura modular basada en **Features**, un **Runner** para la ejecución de pruebas, configuración centralizada en `karate-config.js` y generación dinámica de datos mediante `DataGenerator`.
 
-El proyecto fue organizado siguiendo una estructura modular:
+## Validaciones
 
-- Features por funcionalidad.
-- Runner independiente.
-- Generación dinámica de datos mediante Java.
-- Configuración centralizada en karate-config.js.
-- Validación mediante JSON Schema.
-
-Esta estructura facilita el mantenimiento y la escalabilidad del proyecto.
-
----
-
-## 5. Estrategia de pruebas
-
-Se automatizaron escenarios positivos y negativos.
-
-### Escenarios positivos
-
-- Obtener usuarios.
-- Registrar usuario.
-- Obtener usuario por ID.
-- Actualizar usuario.
-- Eliminar usuario.
-
-### Escenarios negativos
-
-- Registrar un correo duplicado.
-- Buscar usuario inexistente.
-- Eliminar usuario inexistente.
-
----
-
-## 6. Validaciones realizadas
-
-Durante la ejecución de las pruebas se validó:
+Se verificó:
 
 - Código HTTP.
-- Estructura del JSON.
 - Contenido de la respuesta.
-- Identificador (_id).
-- Datos registrados.
+- Estructura mediante JSON Schema.
 - Mensajes devueltos por la API.
+- Datos dinámicos para evitar duplicidad.
 
----
+## Reportes
 
-## 7. Generación de datos
+La ejecución genera automáticamente un reporte HTML en:
 
-Para evitar conflictos entre ejecuciones se implementó una clase `DataGenerator`, que genera nombres y correos electrónicos únicos utilizando UUID.
-
-Esto permite que las pruebas sean independientes y repetibles.
-
----
-
-## 8. Reportes
-
-Karate genera automáticamente reportes HTML después de cada ejecución.
-
-Ruta:
-
+```text
 target/karate-reports/karate-summary.html
+```
 
----
+## Buenas prácticas
 
-## 9. Buenas prácticas aplicadas
+- Organización por funcionalidades.
+- Datos reutilizables y dinámicos.
+- Validaciones con JSON Schema.
+- Escenarios independientes y mantenibles.
 
-- Datos dinámicos.
-- Validaciones mediante JSON Schema.
-- Separación de responsabilidades.
-- Features organizados por funcionalidad.
-- Código reutilizable.
-- Proyecto preparado para integración continua.
+## Mejoras futuras
 
----
-
-## 10. Posibles mejoras
-
-Como evolución del proyecto se podrían incorporar:
-
-- Integración con Jenkins o GitHub Actions.
-- Ejecución por ambientes (QA, DEV, PROD).
+- Integración con GitHub Actions o Jenkins.
+- Ejecución por ambientes.
 - Ejecución en paralelo.
-- Generación de reportes con Allure.
-- Integración con herramientas de gestión de pruebas como Xray o Zephyr.
-
----
+- Reportes con Allure.
 
 ## Conclusión
 
-La solución implementada proporciona una base sólida para la automatización de pruebas API, permitiendo validar de forma rápida, repetible y mantenible el módulo de Usuarios de ServeRest mediante Karate DSL.
+La solución implementada permite ejecutar pruebas API de forma confiable, mantenible y repetible, proporcionando una base sólida para futuros procesos de integración continua.
