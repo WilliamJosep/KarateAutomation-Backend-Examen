@@ -1,111 +1,52 @@
-# Backend Automation - ServeRest
+# QA Automation Backend - Karate DSL
 
 ## Descripción
 
-Proyecto de automatización de pruebas API desarrollado como parte de una prueba técnica utilizando Karate DSL.
+Proyecto de automatización de pruebas API desarrollado con **Java**, **Karate DSL** y **Maven**.
 
-La automatización cubre el CRUD completo del módulo **Usuarios** de la API ServeRest, incluyendo casos positivos y negativos, validación de respuestas y generación de reportes HTML.
+Se automatizó el CRUD del módulo **Usuarios** de la API ServeRest, incluyendo escenarios positivos y negativos con validaciones de respuesta.
 
----
-
-## Tecnologías utilizadas
+## Tecnologías
 
 - Java 11
-- Maven 3.9.x
-- Karate DSL 1.4.1
+- Maven
+- Karate DSL
 - JUnit 5
 - Git
-- GitHub
-
----
-
-## Estructura del proyecto
-
-```
-Backend-Karate
-│
-├── README.md
-├── pom.xml
-│
-├── src
-│   └── test
-│       ├── java
-│       │   ├── helpers
-│       │   │   └── DataGenerator.java
-│       │   └── runners
-│       │       └── RunnerTest.java
-│       │
-│       └── resources
-│           ├── features
-│           │   └── usuarios
-│           │
-│           ├── schemas
-│           └── karate-config.js
-```
-
----
 
 ## Casos automatizados
 
-### Casos positivos
+### Positivos
 
-- Obtener listado de usuarios
-- Registrar usuario
-- Obtener usuario por ID
-- Actualizar usuario
-- Eliminar usuario
+- ✅ Obtener listado de usuarios
+- ✅ Registrar usuario
+- ✅ Obtener usuario por ID
+- ✅ Actualizar usuario
+- ✅ Eliminar usuario
 
-### Casos negativos
+### Negativos
 
-- Registrar usuario con email duplicado
-- Buscar usuario inexistente
-- Eliminar usuario inexistente
+- ✅ Registrar usuario con email duplicado
+- ✅ Buscar usuario inexistente
+- ✅ Eliminar usuario inexistente
 
----
-
-## Validaciones realizadas
+## Validaciones
 
 - Código HTTP
 - Body de la respuesta
-- Validación mediante JSON Schema
-- Datos dinámicos utilizando UUID
-- Validación de mensajes de respuesta
+- JSON Schema
+- Datos dinámicos (UUID)
+- Mensajes de respuesta
 
----
-
-## Reportes
-
-Karate genera automáticamente reportes HTML.
-
-Ruta del reporte:
-
-```
-target/karate-reports/karate-summary.html
-```
-
----
-
-## Requisitos
-
-- Java 11
-- Maven 3.9 o superior
-- Git
-
----
-
-## Ejecución
-
-Ejecutar todas las pruebas:
+## Ejecutar el proyecto
 
 ```bash
 mvn clean test
 ```
 
----
-
 ## Resultado esperado
 
-```
+```text
 Tests run: 8
 Failures: 0
 Errors: 0
@@ -113,8 +54,14 @@ Errors: 0
 BUILD SUCCESS
 ```
 
----
+## Reporte
+
+Después de la ejecución se genera el reporte HTML:
+
+```text
+target/karate-reports/karate-summary.html
+```
 
 ## Autor
 
-William Quiroz
+William Joseph Quiroz Salazar
